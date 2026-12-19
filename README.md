@@ -28,6 +28,15 @@ make integration
 See [dependencies and setup](https://github.com/Sage-Cat/workspace-state/blob/main/docs/reference.md#install).
 Integration checks use disposable GNOME sessions, not the working desktop.
 
+## Workspace lifecycle
+
+The candidate includes opt-in Workspace Lifecycle Manager support in Workspace
+State and Login HUD. Permanent GNOME workspace slots remain managed by Activity
+Workspaces/WinCtl. Independent checkpoints and desktop profiles coordinate the
+session and explicitly owned runtime units. Read the [migration and rollback
+procedure](workspace-state/docs/lifecycle-manager/installation.md) before enabling
+lifecycle mode.
+
 ## Install
 
 ```sh

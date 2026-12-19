@@ -27,6 +27,27 @@ installation with GNOME/Wayland and the real applications installed. Do not run
 its power-off fixture on a working desktop. CI's headless checks are not a
 substitute for the guest shutdown/boot tests.
 
+## Workspace Lifecycle Manager
+
+The lifecycle-specific tests reuse disposable GNOME Shell sessions and the
+existing guest setup. Run the native lifecycle HUD and native adapter checks
+with the candidate component sources:
+
+```sh
+python3 workspace-state/tests/integration/run_hud_headless.py --run --workspace-lifecycle \
+  --winctl-source gnome-winctl --hud-source login-hud --output /tmp/lifecycle-hud
+python3 workspace-state/tests/integration/run_headless.py --run --lifecycle-adapters \
+  --winctl-source gnome-winctl --output /tmp/lifecycle-adapters
+```
+
+The adapter tests require the real installed VSCodium and Kitty binaries. The
+extended workspace switch fixture in `make integration` exercises interrupted
+parking/restoration and stable slots. The guest acceptance test performs
+installation, a genuine guest shutdown and cold boot, a same-boot logout/login,
+and monitor topology changes with synthetic applications. The individual
+[validation evidence](../workspace-state/docs/lifecycle-manager/evidence.md)
+records the scope and limitations. Keep the tests isolated from personal data.
+
 ## Strict standalone save: 2026-10-07
 
 Manual save now checks current shutdown/recovery ownership before capturing or
