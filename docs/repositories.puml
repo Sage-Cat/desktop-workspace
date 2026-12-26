@@ -2,7 +2,7 @@
 !theme plain
 skinparam componentStyle rectangle
 skinparam shadowing false
-skinparam backgroundColor #FAFCFF
+skinparam backgroundColor #FFFFFF
 skinparam componentBackgroundColor #EAF4FA
 left to right direction
 title Desktop Workspace — pinned public components
