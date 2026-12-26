@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '.github' / 'scripts'))
 import privacy
@@ -90,6 +91,23 @@ class PrivacyTests(unittest.TestCase):
         (self.root / 'AGENTS.md').write_text('private instructions')
         git(self.root, 'add', '-f', 'AGENTS.md')
         self.assertTrue(any(path == 'AGENTS.md' for _, path in self.scan(index=True)))
+
+    def hook_environment(self, index):
+        # git exports these to a pre-commit hook run in a linked worktree.
+        return patch.dict(os.environ, {'GIT_DIR': str(self.root / '.git'), 'GIT_INDEX_FILE': str(index)})
+
+    def test_hook_repository_variables_do_not_reach_child_checks(self):
+        with self.hook_environment(self.root / '.git' / 'index'):
+            self.assertEqual([], self.scan(index=True))
+
+    def test_hook_index_file_names_the_index_being_committed(self):
+        (self.root / 'AGENTS.md').write_text('private instructions')
+        partial = self.root / '.git' / 'partial-index'
+        partial.write_bytes((self.root / '.git' / 'index').read_bytes())
+        subprocess.run(['git', '-C', str(self.root), 'add', '-f', 'AGENTS.md'], check=True,
+                       env=dict(os.environ, GIT_INDEX_FILE=str(partial)))
+        with self.hook_environment(partial):
+            self.assertTrue(any(path == 'AGENTS.md' for _, path in self.scan(index=True)))
 
     def test_mismatched_checkout_is_rejected(self):
         child = self.root / 'login-hud'
