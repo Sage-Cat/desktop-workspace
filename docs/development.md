@@ -42,7 +42,8 @@ coverage limits.
 
 - `make test`: parent pin, packaging and privacy regression tests.
 - `make check`: pin/privacy checks and all component source suites.
-- `make integration`: real placement and HUD cancellation in isolated GNOME.
+- `make integration`: real placement, power-off and login of whole workspaces,
+  switches and the HUD in isolated GNOME.
 - `make check-source`: component suites without parent Git metadata; for release archives.
 
 Enable the local staged privacy check after cloning:

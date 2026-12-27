@@ -19,8 +19,9 @@ make integration EVIDENCE_DIR=/tmp/desktop-validation
 ```
 
 `make check` runs pin/privacy checks and component suites. `make integration`
-starts disposable GNOME sessions for window placement and HUD tests. Neither
-command reboots the host or runs cleanup against personal data.
+starts disposable GNOME sessions for window placement, power-off and login of
+whole workspaces, workspace switches and the HUD. Neither command reboots the
+host or runs cleanup against personal data.
 
 The full QEMU lifecycle test is separate. It requires a disposable Ubuntu
 installation with GNOME/Wayland and the real applications installed. Do not run
@@ -29,20 +30,16 @@ substitute for the guest shutdown/boot tests.
 
 ## Workspace Lifecycle Manager
 
-The lifecycle-specific tests reuse disposable GNOME Shell sessions and the
-existing guest setup. Run the native lifecycle HUD and native adapter checks
-with the candidate component sources:
+`make integration` covers saves, a simulated power-off, login and switches with
+synthetic applications. One more scenario uses real applications with disposable
+profiles, so it needs Google Chrome, VSCodium, Nemo, Alacritty and tmux:
 
 ```sh
-python3 workspace-state/tests/integration/run_hud_headless.py --run --workspace-lifecycle \
-  --winctl-source gnome-winctl --hud-source login-hud --output /tmp/lifecycle-hud
-python3 workspace-state/tests/integration/run_headless.py --run --lifecycle-adapters \
-  --winctl-source gnome-winctl --output /tmp/lifecycle-adapters
+python3 workspace-state/tests/integration/run_headless.py --run --scenario apps \
+  --output /tmp/lifecycle-apps
 ```
 
-The adapter tests require the real installed VSCodium and Kitty binaries. The
-extended workspace switch fixture in `make integration` exercises interrupted
-parking/restoration and stable slots. The guest acceptance test performs
+The guest acceptance test performs
 installation, a genuine guest shutdown and cold boot, a same-boot logout/login,
 and monitor topology changes with synthetic applications. The individual
 [validation evidence](../workspace-state/docs/lifecycle-manager/evidence.md)
