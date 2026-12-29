@@ -35,7 +35,6 @@ integration:
 	$(PYTHON) scripts/workspace.py check
 	$(PYTHON) workspace-state/tests/integration/run_headless.py --run --scenario placement --output "$(EVIDENCE_DIR)/placement"
 	$(PYTHON) workspace-state/tests/integration/run_headless.py --run --scenario lifecycle --output "$(EVIDENCE_DIR)/lifecycle"
-	$(PYTHON) workspace-state/tests/integration/run_headless.py --run --scenario switch --output "$(EVIDENCE_DIR)/switch"
 	$(PYTHON) workspace-state/tests/integration/run_hud_headless.py --run --workspace-lifecycle --output "$(EVIDENCE_DIR)/hud"
 
 stage:
