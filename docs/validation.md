@@ -20,7 +20,7 @@ make integration EVIDENCE_DIR=/tmp/desktop-validation
 
 `make check` runs pin/privacy checks and component suites. `make integration`
 starts disposable GNOME sessions for window placement, power-off and login of
-whole workspaces, workspace switches and the HUD. Neither command reboots the
+whole workspaces, profile switches and the HUD. Neither command reboots the
 host or runs cleanup against personal data.
 
 The full QEMU lifecycle test is separate. It requires a disposable Ubuntu
@@ -74,7 +74,7 @@ proof. Drafts, active turns, resizing and changed PID/TTY ownership also refuse.
 Status controls use a private loopback provider with zero inference requests.
 The desktop-scale conversation workers remain synthetic.
 
-See [commands, native limits and the standalone guest harness](https://github.com/Sage-Cat/workspace-state/blob/main/docs/testing.md#standalone-save-during-cancellation-recovery).
+See [commands, native limits and the standalone guest harness](https://github.com/Sage-Cat/workspace-state/blob/e8a5491c9bde17cd02ff6893f209242a6a7f9db8/docs/testing.md#standalone-save-during-cancellation-recovery).
 Source/CI, guest validation, scheduled installation and code already running in
 a desktop are separate results. This update does not claim another host login
 or another power-off cycle; the earlier real cold-boot cycles remain below.
@@ -104,7 +104,7 @@ placement. Its HUD countdown measured 5.009 seconds. Failed and successful
 trials are recorded separately. The following ordinary cycle also passed the
 complete oracle without save, fixture mutation or corrective moves; its
 countdown measured 5.012 seconds. Commands and limits are in the
-[terminal test record](https://github.com/Sage-Cat/workspace-state/blob/main/docs/testing.md#terminal-identity-and-names-2026-10-06).
+[terminal test record](https://github.com/Sage-Cat/workspace-state/blob/3887794838b3edeb8903c230b31cbed188f52fac/docs/testing.md#terminal-identity-and-names-2026-10-06).
 
 Published component revision:
 `ee9e791a6b5fb4d3e4839f59e92ccb7904a6b683`. Its packaged runtime digest is
@@ -146,7 +146,7 @@ Local checks passed 1,134 Python regressions plus browser/editor protocols.
 Independent native checks passed nine placement/companion and 21 HUD cases;
 umbrella integration passed six placement and 21 HUD cases. The full procedure,
 evidence requirements and limitations are in the
-[capture-binding test record](https://github.com/Sage-Cat/workspace-state/blob/main/docs/testing.md#capture-binding-2026-10-06).
+[capture-binding test record](https://github.com/Sage-Cat/workspace-state/blob/e8a5491c9bde17cd02ff6893f209242a6a7f9db8/docs/testing.md#capture-binding-2026-10-06).
 README files retain only setup, use and documentation links. No private runtime
 logs, profiles or per-run identifiers are published.
 
@@ -228,7 +228,7 @@ historical internal FUSE call. No reconstruction or relaxed failed-attempt
 verifier created a pass; the intermediate worker upgrade is recorded separately.
 
 Full SHAs, methodology and coverage limits are in
-[the final component matrix](https://github.com/Sage-Cat/workspace-state/blob/main/docs/testing.md#final-coordinated-vm-acceptance).
+[the final component matrix](https://github.com/Sage-Cat/workspace-state/blob/e8a5491c9bde17cd02ff6893f209242a6a7f9db8/docs/testing.md#final-coordinated-vm-acceptance).
 Documentation-only commits preserve the tested packaged source digests. The
 host receives next-login-only deployment; that actual host login is not a VM
 test result. README remains a short setup/install entry point.
